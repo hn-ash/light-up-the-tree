@@ -4,12 +4,13 @@ A Christmas workshop app for Arduino UNO Q, a USB webcam and Modulino Pixels.
 Show one of four hand poses to change the lights. The upside-down UNO Q matrix
 shows a correctly oriented bow or scrolls **OH OH OHHH!!**.
 
-The repository includes the Linux AARCH64 Edge Impulse model at
-`data/model/gestures.eim`, exported from project 1178539. The UNO Q runs it
-directly through the Edge Impulse Linux SDK; no App Lab model selection is
-required. The [Light Up the Tree deployment
-page](https://studio.edgeimpulse.com/studio/1178539/impulse/1/deployment) is the
-source for future model updates.
+The active model is the Edge Impulse Object Detection model selected in Arduino
+App Lab (`ei-model-1178539-1`), from project 1178539. App Lab supplies the model
+to its Object Detection brick, which the app calls for live inference. The repo
+also includes a Linux AARCH64 `.eim` at `data/model/gestures.eim` as a standalone
+backup. The [Edge Impulse deployment page](https://studio.edgeimpulse.com/studio/1178539/impulse/1/deployment)
+is the source for future model updates; import/select the updated model in App
+Lab before using it here.
 
 | Pose | Edge Impulse label | Eight Modulino LEDs | UNO Q matrix |
 |---|---|---|---|
@@ -61,9 +62,9 @@ Power adapter ── hub USB-C PD input (use the hub's PD/input port)
 UNO Q Qwiic connector ── short Qwiic cable ── Modulino Pixels
 ```
 
-The app manifest uses the WebUI brick. The Python runtime loads the bundled
-`.eim`, maps its Christmas effect labels onto the four poses, and enables live
-mode only when the model and camera are ready.
+The app manifest selects the WebUI and Object Detection bricks. The Python
+runtime calls App Lab's selected model, maps its Christmas effect labels onto
+the four poses, and enables live mode only when the model and camera are ready.
 
 The camera faces the participant. The computer accesses UNO Q over its working
 network/SSH connection. Use a suitable power adapter and hub power arrangement
@@ -84,10 +85,11 @@ gestures. Don't replace a camera path with `/dev/video0` without checking it.
 4. Test every light effect. Model absence does not prevent manual light tests.
 5. Capture photos in **Teach your tree**. Separate capture sessions keep the
    training and testing sets apart.
-6. For a new model, annotate the hands in Edge Impulse and build a Linux AARCH64
-   `.eim` deployment. The dashboard photo ZIP has no bounding-box annotations.
-7. Replace `data/model/gestures.eim`, keep it executable on UNO Q, then restart
-   the app before choosing **Start gesture recognition**.
+6. For a new model, annotate the hands in Edge Impulse and train/test the
+   detector. The dashboard photo ZIP has no bounding-box annotations.
+7. Import/select the updated Edge Impulse model in App Lab's Object Detection
+   brick, update its model reference in `app.yaml`, and restart the app before
+   choosing **Start gesture recognition**.
 
 Participants use the dashboard and Edge Impulse Studio; they do not write code.
 The facilitator provisions this application and dependencies beforehand. Model
@@ -118,8 +120,8 @@ No NPU acceleration is claimed.
 - `sketch/`: firmware, pure renderer, library profile.
 - `tools/discover.sh`: read-only device discovery.
 - `tools/upload_dataset.py`: session-aware ingestion; prompts privately for a key.
-- `data/`: created at runtime for your photos and model. Keep it out of shared
-  source packages.
+- `data/dataset/`: created at runtime for explicitly captured photos. The
+  bundled `data/model/gestures.eim` is a standalone backup model.
 - `tests/`: behavior tests. They do not establish physical hardware operation.
 
 ## Local developer checks

@@ -1,7 +1,7 @@
 {
   "camera_device": "",
   "model_file": "data/model/gestures.eim",
-  "model_source": "eim",
+  "model_source": "app_brick_object_detection",
   "model_project_id": 1178539,
   "min_confidence": 0.6,
   "margin": 0.15,

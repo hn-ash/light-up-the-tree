@@ -63,10 +63,11 @@ and note its path so it can be restarted later.
 
 In `settings.json`, use `"browser"` (or empty) for a computer camera, or set
 `camera_device` to the **verified** device path for a camera attached to UNO Q.
-The repository bundles the Linux AARCH64 model at
-`data/model/gestures.eim`; `settings.json` uses `model_source: "eim"` and
-`model_project_id: 1178539`. No model is needed for light tests or collecting
-photos.
+The active model source is App Lab's Object Detection brick
+(`model_source: "app_brick_object_detection"`). `app.yaml` selects
+`ei-model-1178539-1` from Edge Impulse project 1178539. The bundled
+`data/model/gestures.eim` remains available as a standalone backup: to use it,
+change `model_source` to `"eim"`, ensure the file is executable, and restart.
 
 Read the installed CLI's help first. Current upstream syntax is:
 
@@ -107,9 +108,11 @@ These are physical acceptance checks. Local tests cannot confirm them.
 
 ## 5. Capture and deploy
 
-Continue with `edge-impulse-training.md`. The `.eim` is included in the project.
-After cloning on UNO Q, run `chmod +x data/model/gestures.eim` if needed, restart
-the application, and confirm the model indicator reports project `1178539`.
+Continue with `edge-impulse-training.md`. Confirm App Lab has the intended
+Edge Impulse model selected for the Object Detection brick, restart the
+application, and confirm the model indicator reports project `1178539`. The
+bundled `.eim` backup needs execute permission only when you switch
+`model_source` to `"eim"`.
 
 ## If a stage fails
 
@@ -119,9 +122,9 @@ the application, and confirm the model indicator reports project `1178539`.
 | Camera unavailable | Capture capabilities, permissions, competing camera app |
 | MCU RPC fails | Sketch compile/upload log, router service, matching app runtime |
 | Pixels missing | Qwiic connector, Modulino detection, board power |
-| Model missing | `data/model/gestures.eim` exists and has execute permission |
+| Model missing | App Lab Object Detection model is selected and available to this app |
 | Model rejected | Gesture labels and class aliases documented in `edge-impulse-training.md` |
-| Model timeout | Linux AARCH64 deployment target and app logs |
+| Model timeout | App Lab model availability and app logs; if using the backup, check its Linux AARCH64 target and execute permission |
 | Photos work, poor recognition | Full hand in crop; varied backgrounds/people; test-set confusion matrix |
 | Flickering pattern | Data diversity and threshold/margin; do not lower confidence blindly |
 

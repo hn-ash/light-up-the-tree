@@ -3,3 +3,5 @@ icon: 🎄
 description: Teach four hand gestures in Edge Impulse and bring your Christmas tree to life.
 bricks:
   - arduino:web_ui
+  - arduino:object_detection:
+      model: ei-model-1178539-1

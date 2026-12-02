@@ -30,9 +30,10 @@ two tabs mixing streams, a 256 KB upload limit bounds frame requests, and a
 one-second freshness limit prevents stale images being used. Browser frames
 remain in memory unless the user explicitly captures training/test photos.
 The preview is mirrored for a selfie-style view; capture and inference retain
-the original square camera frame. The app bundles the Linux AARCH64 Edge Impulse
-Object Detection model from project 1178539 and runs it through the Edge Impulse
-Linux SDK. No accelerator claim is made.
+the original square camera frame. The active model is the Edge Impulse Object
+Detection brick selected in App Lab from project 1178539. A Linux AARCH64 `.eim`
+copy remains in the repository as a manually selected backup. No accelerator
+claim is made.
 
 The MCU sketch uses Arduino_RouterBridge, Arduino_LED_Matrix and Modulino.
 Python sends a pattern number and heartbeat. The MCU independently animates

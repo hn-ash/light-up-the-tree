@@ -1,15 +1,20 @@
 {
   "date": "2026-12-01",
   "edge_impulse_project": "https://studio.edgeimpulse.com/studio/1178539/impulse/1/deployment",
-  "active_model": {
+  "configured_model": {
     "name": "Light Up The Tree",
     "project_id": 1178539,
-    "artifact": "data/model/gestures.eim",
-    "source": "bundled Linux AARCH64 Edge Impulse Object Detection model"
+    "app_lab_model": "ei-model-1178539-1",
+    "source": "App Lab Object Detection brick"
   },
-  "live_board_status": {
+  "backup_model": {
+    "artifact": "data/model/gestures.eim",
+    "source": "Linux AARCH64 Edge Impulse Object Detection model"
+  },
+  "last_verified_board_status": {
     "app": "running",
     "mode": "live",
+    "model_source": "bundled EIM before switching repository configuration to App Lab",
     "camera": { "ready": true, "device": "/dev/video2" },
     "model_ready": true,
     "hardware_ready": true,
