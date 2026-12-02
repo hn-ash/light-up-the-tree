@@ -1,0 +1,9 @@
+data/
+.cache/
+.venv/
+__pycache__/
+*.pyc
+*.eim
+*.env
+
+docs/current-progress.md

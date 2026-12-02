@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01",
+  "edge_impulse_project": "https://studio.edgeimpulse.com/studio/1178539/impulse/1/deployment",
+  "active_model": {
+    "name": "Light Up The Tree",
+    "project_id": 1178539,
+    "app_lab_model": "ei-model-1178539-1",
+    "source": "App Lab Object Detection brick"
+  },
+  "live_board_status": {
+    "app": "running",
+    "mode": "live",
+    "camera": { "ready": true, "device": "/dev/video2" },
+    "model_ready": true,
+    "hardware_ready": true,
+    "prediction": { "label": "background", "confidence": 1.0, "latency_ms": 221 }
+  },
+  "behavior": {
+    "pause_gesture_inference_during_sequence": true,
+    "rearm_requires_confident_background": true,
+    "sequence_seconds": { "christmas_classic": 2.4, "snow": 1.8, "rainbow": 3.1, "oh_oh_ohhh": 7.4 },
+    "preview_mirrored_with_css_only": true
+  },
+  "physical_gesture_sequence_seen": false
+}
