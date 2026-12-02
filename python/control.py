@@ -4,9 +4,9 @@ from gestures import GestureFilter
 SEQUENCE_SECONDS = {1: 2.4, 2: 1.8, 3: 3.1, 4: 7.4}
 
 class Control:
-    def __init__(self):
+    def __init__(self, **filter_options):
         self.lock = threading.RLock()
-        self.filter = GestureFilter()
+        self.filter = GestureFilter(**filter_options)
         self.mode = 'idle'
         self.manual_pattern = 0
         self.manual_until = 0

@@ -4,8 +4,8 @@
   "active_model": {
     "name": "Light Up The Tree",
     "project_id": 1178539,
-    "app_lab_model": "ei-model-1178539-1",
-    "source": "App Lab Object Detection brick"
+    "artifact": "data/model/gestures.eim",
+    "source": "bundled Linux AARCH64 Edge Impulse Object Detection model"
   },
   "live_board_status": {
     "app": "running",

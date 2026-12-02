@@ -1,7 +1,7 @@
 # Light Up the Tree implementation plan
 
 **Goal:** Camera gestures control four Christmas light effects and an inverted
-UNO Q matrix through the Edge Impulse Object Detection model selected in App Lab.
+UNO Q matrix through a bundled Edge Impulse Object Detection model.
 
 **Spec:** design.md. Execute inline; do not create agent chats or alter CAD.
 
@@ -25,12 +25,12 @@ Modulino and Arduino_LED_Matrix. The board version is a discovery gate.
 - [x] Add theme-specific blue bow animations with grayscale brightness and
   verify the preserved outline, theme differences, rotation and scrolling text.
 - [x] Add and locally test computer-camera streaming for the laptop/VPN setup.
-- [x] Add an isolated worker for the selected App Lab Object Detection model.
-- [ ] Deploy the browser-camera and App Lab model updates over the network.
-- [ ] Confirm camera frames, model labels and hardware readiness on the board.
-- [ ] Connect and verify the actual camera; codec nodes do not qualify.
+- [x] Add an isolated worker for the bundled Linux AARCH64 Object Detection model.
+- [x] Deploy the bundled model and current app configuration to the board.
+- [x] Confirm camera readiness, model output and hardware readiness on the board.
+- [x] Connect and verify the actual camera at `/dev/video2`.
 - [ ] Capture real training/test photos with the user, train in their Edge
   Impulse project, deploy the model and verify each gesture on physical LEDs.
 
-The last two steps depend on a reachable board and real gesture data. Never mark
-them complete because simulation or local tests passed.
+The final step still needs gesture data and physical gesture-by-gesture
+verification; background predictions alone do not prove hand-pose accuracy.

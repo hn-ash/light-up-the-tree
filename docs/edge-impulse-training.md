@@ -1,6 +1,6 @@
-# Train the Light Up the Tree object detector
+# Train and deploy the Light Up the Tree detector
 
-The UNO Q app is configured for Edge Impulse project **1178539**, impulse 1. Open its [Deployment page](https://studio.edgeimpulse.com/studio/1178539/impulse/1/deployment). Arduino App Lab selects the `ei-model-1178539-1` Object Detection model, and the app calls the selected Object Detection brick.
+The UNO Q app includes the Linux AARCH64 Edge Impulse model exported from project **1178539**, impulse 1. Open the [Deployment page](https://studio.edgeimpulse.com/studio/1178539/impulse/1/deployment). The repository stores the current executable at `data/model/gestures.eim`; live inference uses that file directly through the Edge Impulse Linux SDK.
 
 ## Gesture labels
 
@@ -18,17 +18,18 @@ The app also accepts the five canonical labels used in its **Teach your tree** c
 
 ## Improve the training data
 
-Object detection needs a bounding box around each visible hand. The dashboard's photo ZIP contains labeled images but no bounding-box annotations, so it cannot be uploaded as object-detection data without annotating the hands in Edge Impulse Studio.
+Object detection needs a bounding box around each visible hand. The dashboard photo ZIP contains labeled images but no bounding-box annotations, so annotate the hands in Edge Impulse Studio before using those images to train this detector.
 
-Use varied examples for each pose: different people, hand sizes, distances, rotations, sleeves, room backgrounds and lighting. Keep the hand fully visible in most images, and include a smaller set of partially occluded or edge-of-frame hands if those cases matter at the workshop. Draw the box around the whole visible hand consistently. Include empty-scene images with no boxes; include `unknown` boxes only for the unrelated objects or poses you want the model to reject.
+Use varied examples for each pose: different people, hand sizes, distances, rotations, sleeves, room backgrounds and lighting. Keep the hand fully visible in most images; include partial or edge-of-frame hands if those situations matter at the workshop. Draw a box around the whole visible hand consistently. Include empty-scene images with no boxes; use `unknown` boxes only for unrelated objects or poses you want rejected.
 
-Keep test images separate from training images. Capture the test set in different sessions, ideally with people and backgrounds not used for training. Review the confusion matrix and test images, especially thumbs-up versus fist and each gesture versus `unknown`. Add examples for the classes that are confused, then retrain and compare the same held-out set.
+Keep test images separate from training images. Capture the test set in different sessions, ideally with people and backgrounds not used for training. Review the confusion matrix and held-out images, especially thumbs-up versus fist and each gesture versus `unknown`. Add examples for confused classes, then retrain and compare against the same test set.
 
 ## Deploy to UNO Q
 
-1. In Studio, keep the project's Object Detection learning block and input settings consistent with the current impulse. Train, then review Model testing before deploying.
-2. Build a deployment suitable for Arduino App Lab/UNO Q on the Deployment page.
-3. In App Lab, refresh or select the updated model for the app's Object Detection brick. The manifest currently points to `ei-model-1178539-1`.
-4. Restart **Light Up the Tree**. Check `/api/status`; the model should report project `1178539` before live recognition is enabled.
+1. Keep the project's Object Detection impulse and input settings consistent with the current model. Train, then review Model testing.
+2. In Studio's Deployment page, build a Linux AARCH64 `.eim`.
+3. Replace `data/model/gestures.eim` with the downloaded executable. Preserve the repository path and filename.
+4. On UNO Q, ensure the file is executable (`chmod +x data/model/gestures.eim`), then restart **Light Up the Tree**.
+5. Check `/api/status`; the model should report project `1178539` before enabling live recognition.
 
-This app uses the selected App Lab Object Detection model directly. It does not load `data/model/gestures.eim` while `model_source` is `app_brick_object_detection`.
+The `.eim` is committed with the source, so a fresh clone does not need App Lab's Object Detection model selection. Do not commit Edge Impulse API keys or raw training images.

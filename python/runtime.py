@@ -12,7 +12,11 @@ from vision import Camera
 class Runtime:
     def __init__(self, root, settings, bridge_call):
         self.root = Path(root)
-        self.control = Control()
+        self.control = Control(confidence=settings.get('min_confidence', .6),
+                               margin=settings.get('margin', .15),
+                               frames=settings.get('min_frames', 1),
+                               hold=settings.get('hold_seconds', .35),
+                               idle=settings.get('effect_seconds', 10))
         self.camera = Camera(settings['camera_device'])
         self.dataset = Dataset(self.root / 'data' / 'dataset')
         self.model = ModelProcess(self.root / settings['model_file'], settings.get('model_source', 'eim'),

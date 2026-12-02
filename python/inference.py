@@ -15,6 +15,9 @@ LABEL_ALIASES = {'christmas classic': 'open_palm', 'let it snow': 'peace', 'holi
 def canonical_label(label):
     return LABEL_ALIASES.get(str(label).strip().lower(), label)
 
+def is_detection(model_type):
+    return str(model_type or '').lower() in ('constrained_object_detection', 'object_detection', 'object-detection')
+
 def scores_from_detections(boxes, labels):
     scores = {canonical_label(label): 0.0 for label in labels}
     for box in boxes or []:
@@ -28,6 +31,7 @@ def scores_from_detections(boxes, labels):
 def validate_classification(scores):
     if not isinstance(scores, dict):
         raise ValueError('EIM must return image classification scores.')
+    scores = {canonical_label(label): value for label, value in scores.items()}
     validate_labels(list(scores))
     try:
         clean = {label: float(value) for label, value in scores.items()}
@@ -39,13 +43,11 @@ def validate_classification(scores):
 
 def validate_model_info(info):
     params = info['model_parameters']
-    validate_labels(params['labels'])
+    validate_labels([canonical_label(label) for label in params['labels']])
     if params.get('image_channel_count') != 3:
         raise ValueError('Train an RGB image classifier in Edge Impulse.')
     if params.get('image_input_width', 0) <= 0 or params.get('image_input_height', 0) <= 0:
         raise ValueError('Model has no image input.')
-    if str(params.get('model_type', '')).lower() in ('object-detection', 'object_detection'):
-        raise ValueError('Use image classification, not object detection.')
     return params
 
 def _serve(path, requests, responses):
@@ -57,7 +59,8 @@ def _serve(path, requests, responses):
         from edge_impulse_linux.image import ImageImpulseRunner
         runner = ImageImpulseRunner(path)
         info = runner.init()
-        validate_model_info(info)
+        params = validate_model_info(info)
+        detection = is_detection(params.get('model_type'))
         responses.put(('ready', info))
         while True:
             frame = requests.get()
@@ -65,8 +68,17 @@ def _serve(path, requests, responses):
                 break
             features, _ = runner.get_features_from_image_auto_studio_settings(model_input_rgb(frame))
             result = runner.classify(features)
-            scores = validate_classification(result.get('result', {}).get('classification'))
-            responses.put(('scores', {'scores': scores, 'timing': result.get('timing', {})}))
+            output = result.get('result', {})
+            if detection:
+                boxes = output.get('bounding_boxes') or []
+                scores = validate_classification(scores_from_detections(boxes, params['labels']))
+                raw = [{'label': box.get('label'), 'gesture': canonical_label(box.get('label')),
+                        'value': round(float(box.get('value', 0)), 4), 'x': box.get('x'),
+                        'y': box.get('y'), 'w': box.get('width'), 'h': box.get('height')} for box in boxes]
+            else:
+                scores = validate_classification(output.get('classification'))
+                raw = []
+            responses.put(('scores', {'scores': scores, 'raw': raw, 'timing': result.get('timing', {})}))
     except Exception as exc:
         responses.put(('error', str(exc)))
     finally:
@@ -176,7 +188,10 @@ class ModelProcess:
             raise ValueError('Expected the Edge Impulse Linux AARCH64 .eim executable, not an archive.')
         if not os.access(self.path, os.X_OK):
             raise RuntimeError('Model is not executable. Run chmod +x on gestures.eim on UNO Q.')
-        return self._start_worker(_serve, (str(self.path),), 20)
+        info = self._start_worker(_serve, (str(self.path),), 20)
+        if self.project_id and isinstance(info, dict):
+            info.setdefault('project', {'name': 'Light Up The Tree', 'id': self.project_id})
+        return info
 
     def _start_worker(self, worker, worker_args, timeout):
         ctx = mp.get_context('spawn')

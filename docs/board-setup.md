@@ -63,9 +63,10 @@ and note its path so it can be restarted later.
 
 In `settings.json`, use `"browser"` (or empty) for a computer camera, or set
 `camera_device` to the **verified** device path for a camera attached to UNO Q.
-The current project uses `model_source: "app_brick_object_detection"` and
-`model_project_id: 1178539`; `app.yaml` selects `ei-model-1178539-1`. No model is
-needed for light tests or collecting photos.
+The repository bundles the Linux AARCH64 model at
+`data/model/gestures.eim`; `settings.json` uses `model_source: "eim"` and
+`model_project_id: 1178539`. No model is needed for light tests or collecting
+photos.
 
 Read the installed CLI's help first. Current upstream syntax is:
 
@@ -106,11 +107,9 @@ These are physical acceptance checks. Local tests cannot confirm them.
 
 ## 5. Capture and deploy
 
-Continue with `edge-impulse-training.md`. The current app calls the
-Object Detection brick selected in App Lab, so it does not need a separate
-`.eim` copy. Restart **this** application after changing the selected model.
-Confirm the model indicator reports project `1178539` before enabling live
-recognition.
+Continue with `edge-impulse-training.md`. The `.eim` is included in the project.
+After cloning on UNO Q, run `chmod +x data/model/gestures.eim` if needed, restart
+the application, and confirm the model indicator reports project `1178539`.
 
 ## If a stage fails
 
@@ -120,9 +119,9 @@ recognition.
 | Camera unavailable | Capture capabilities, permissions, competing camera app |
 | MCU RPC fails | Sketch compile/upload log, router service, matching app runtime |
 | Pixels missing | Qwiic connector, Modulino detection, board power |
-| Model missing | App Lab Object Detection brick and selected model deployment |
+| Model missing | `data/model/gestures.eim` exists and has execute permission |
 | Model rejected | Gesture labels and class aliases documented in `edge-impulse-training.md` |
-| Model timeout | Selected App Lab model runner and app logs |
+| Model timeout | Linux AARCH64 deployment target and app logs |
 | Photos work, poor recognition | Full hand in crop; varied backgrounds/people; test-set confusion matrix |
 | Flickering pattern | Data diversity and threshold/margin; do not lower confidence blindly |
 
